@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Jan 14, 2025 at 12:14 PM
+-- Generation Time: Jun 10, 2026 at 04:22 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -76,7 +76,8 @@ CREATE TABLE `complainthistory` (
 
 INSERT INTO `complainthistory` (`id`, `complaintid`, `compalintStatus`, `complaintRemark`, `postingDate`) VALUES
 (1, 1, 'In Process', 'Electrician assigned.', '2025-01-14 11:11:12'),
-(2, 1, 'Closed', 'Switch changed', '2025-01-14 11:11:31');
+(2, 1, 'Closed', 'Switch changed', '2025-01-14 11:11:31'),
+(3, 2, 'In Process', 'wax waan ka qaban doonaa', '2026-06-10 13:37:19');
 
 -- --------------------------------------------------------
 
@@ -100,7 +101,8 @@ CREATE TABLE `complaints` (
 --
 
 INSERT INTO `complaints` (`id`, `ComplainNumber`, `userId`, `complaintType`, `complaintDetails`, `complaintDoc`, `complaintStatus`, `registrationDate`) VALUES
-(1, 389685413, 5, 'Electrical', 'Switch not working.', NULL, 'Closed', '2025-01-14 11:10:24');
+(1, 389685413, 5, 'Electrical', 'Switch not working.', NULL, 'Closed', '2025-01-14 11:10:24'),
+(2, 305985304, 1, 'Plumbing', 'waxaa ka cabanaa', NULL, 'In Process', '2026-06-10 13:35:38');
 
 -- --------------------------------------------------------
 
@@ -229,7 +231,8 @@ INSERT INTO `rooms` (`id`, `seater`, `room_no`, `fees`, `posting_date`) VALUES
 (3, 2, 200, 6000, '2025-01-01 22:45:43'),
 (4, 3, 112, 4000, '2025-01-01 22:45:43'),
 (5, 5, 132, 2000, '2025-01-01 22:45:43'),
-(6, 3, 145, 3000, '2025-01-01 22:45:43');
+(6, 3, 145, 3000, '2025-01-01 22:45:43'),
+(7, 1, 10, 11111, '2026-06-10 12:07:49');
 
 -- --------------------------------------------------------
 
@@ -247,42 +250,21 @@ CREATE TABLE `states` (
 --
 
 INSERT INTO `states` (`id`, `State`) VALUES
-(1, 'Andaman and Nicobar Island (UT)'),
-(2, 'Andhra Pradesh'),
-(3, 'Arunachal Pradesh'),
-(4, 'Assam'),
-(5, 'Bihar'),
-(6, 'Chandigarh (UT)'),
-(7, 'Chhattisgarh'),
-(8, 'Dadra and Nagar Haveli (UT)'),
-(9, 'Daman and Diu (UT)'),
-(10, 'Delhi (NCT)'),
-(11, 'Goa'),
-(12, 'Gujarat'),
-(13, 'Haryana'),
-(14, 'Himachal Pradesh'),
-(15, 'Jammu and Kashmir'),
-(16, 'Jharkhand'),
-(17, 'Karnataka'),
-(18, 'Kerala'),
-(19, 'Lakshadweep (UT)'),
-(20, 'Madhya Pradesh'),
-(21, 'Maharashtra'),
-(22, 'Manipur'),
-(23, 'Meghalaya'),
-(24, 'Mizoram'),
-(25, 'Nagaland'),
-(26, 'Odisha'),
-(27, 'Puducherry (UT)'),
-(28, 'Punjab'),
-(29, 'Rajastha'),
-(30, 'Sikkim'),
-(31, 'Tamil Nadu'),
-(32, 'Telangana'),
-(33, 'Tripura'),
-(34, 'Uttarakhand'),
-(35, 'Uttar Pradesh'),
-(36, 'West Bengal');
+(1, 'Hodan'),
+(2, 'Wadajir'),
+(3, 'Waberi'),
+(4, 'Karaan'),
+(5, 'Abdiaziz'),
+(6, 'Dharkenley'),
+(7, 'Hawl-Wadaag'),
+(8, 'Shibis'),
+(9, 'Shangani'),
+(10, 'Xamar Weyne'),
+(11, 'Yaqshid'),
+(12, 'Bondhere'),
+(13, 'Daynile'),
+(14, 'Kaxda'),
+(15, 'Heliwa');
 
 -- --------------------------------------------------------
 
@@ -336,7 +318,8 @@ INSERT INTO `userregistration` (`id`, `regNo`, `firstName`, `middleName`, `lastN
 (3, '10806121', 'Anuj', '', 'kumar', 'male', 1234567890, 'test@gmail.com', 'Test@123', '2025-01-02 14:56:18', NULL, NULL),
 (4, '108061233', 'John', '', 'Doe', 'male', 1425362514, 'hohn@gmail.com', 'Test@123', '2025-01-02 14:56:18', NULL, NULL),
 (5, 'BE123', 'John', '', 'Matthew ', 'male', 8956237845, 'john@gmail.com', '123', '2025-01-02 14:56:18', NULL, NULL),
-(6, '14563213', 'Amit', 'kumar', 'Singh', 'male', 9632587412, 'amit123@gmail.com', 'Test@123', '2025-01-02 14:56:18', '17-04-2024 05:12:02', NULL);
+(6, '14563213', 'Amit', 'kumar', 'Singh', 'male', 9632587412, 'amit123@gmail.com', 'Test@123', '2025-01-02 14:56:18', '17-04-2024 05:12:02', NULL),
+(7, 'REG-2026-1039', 'abdirisaaq', 'ali ', 'omar', 'male', 618124970, 'booryaale2@gmail.com', '123456q', '2026-06-10 11:45:06', NULL, NULL);
 
 --
 -- Indexes for dumped tables
@@ -418,13 +401,13 @@ ALTER TABLE `admin`
 -- AUTO_INCREMENT for table `complainthistory`
 --
 ALTER TABLE `complainthistory`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `complaints`
 --
 ALTER TABLE `complaints`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
 
 --
 -- AUTO_INCREMENT for table `courses`
@@ -448,13 +431,13 @@ ALTER TABLE `registration`
 -- AUTO_INCREMENT for table `rooms`
 --
 ALTER TABLE `rooms`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 
 --
 -- AUTO_INCREMENT for table `states`
 --
 ALTER TABLE `states`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=37;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=16;
 
 --
 -- AUTO_INCREMENT for table `userlog`
@@ -466,7 +449,7 @@ ALTER TABLE `userlog`
 -- AUTO_INCREMENT for table `userregistration`
 --
 ALTER TABLE `userregistration`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
